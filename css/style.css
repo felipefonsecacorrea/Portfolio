@@ -665,3 +665,8 @@ main { flex: 1; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Link "Jogos" no rodapé ---------- */
+.footer-games { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; color: var(--text-soft); transition: .25s; }
+.footer-games svg { width: 17px; height: 17px; color: var(--primary); }
+.footer-games:hover { color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }

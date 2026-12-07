@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogos · Felipe Fonseca</title>
+  <meta name="description" content="Minijogos de Felipe Fonseca: caça ao erro na planilha, adivinhe o gráfico, automatize o processo e monte o site.">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta property="og:title" content="Jogos · Felipe Fonseca">
+  <meta property="og:description" content="Minijogos de Felipe Fonseca: caça ao erro na planilha, adivinhe o gráfico, automatize o processo e monte o site.">
+  <meta property="og:image" content="images/avatar.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jogos.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="user-chip" aria-label="Felipe Fonseca, página inicial">
+        <span class="avatar">
+          <img src="images/Logo2.png" alt="Foto de Felipe Fonseca" width="42" height="42">
+          <span class="status" title="Disponível"></span>
+        </span>
+        <span class="user-meta">
+          <strong>Felipe Fonseca</strong>
+          <small>Analista de Dados,<br>Automações e Dev Web.</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="curriculo.html">Currículo</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="jogos.html" class="active" aria-current="page">Jogos</a></li>
+          <li><a href="contato.html">Contatos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Alternar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="parallax-layer" data-speed="0.15" data-mouse aria-hidden="true"><div class="grid-dots"></div></div>
+      <div class="parallax-layer" data-speed="0.3" data-mouse aria-hidden="true">
+        <span class="shape s1"></span><span class="shape s4"></span><span class="shape s6"></span>
+      </div>
+      <div class="parallax-layer" data-speed="-0.2" data-mouse aria-hidden="true">
+        <span class="shape s3"></span><span class="shape s5"></span><span class="shape s7"></span>
+      </div>
+      <div class="container page-enter" style="position:relative">
+        <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg> Jogos</span>
+        <h1>Aprenda <span class="grad-text">dados e web</span> jogando</h1>
+        <p>Quatro minijogos rápidos que mostram, na prática, o que eu faço com Excel, Power BI, automações e sites. Funcionam no computador e no celular.</p>
+      </div>
+    </section>
+
+    <section class="container" id="jogos-lista" style="scroll-margin-top:calc(var(--header-h) + 16px)">
+      <div class="jg-picker" role="tablist" aria-label="Escolha um jogo">
+        <button type="button" class="jg-pick reveal" role="tab" data-game="planilha" aria-controls="jogo-planilha" style="--d:0s">
+          <span class="jg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+          <span class="jg-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>Caça ao erro na planilha</h3>
+          <p>Encontre as fórmulas erradas antes que o tempo acabe.</p>
+          <span class="jg-tag">Excel · VBA</span>
+          <span class="jg-best" data-best="planilha"></span>
+        </button>
+        <button type="button" class="jg-pick reveal" role="tab" data-game="graficos" aria-controls="jogo-graficos" style="--d:.08s">
+          <span class="jg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></span>
+          <span class="jg-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>Adivinhe o gráfico</h3>
+          <p>Escolha o melhor gráfico para cada dado de negócio.</p>
+          <span class="jg-tag">Power BI</span>
+          <span class="jg-best" data-best="graficos"></span>
+        </button>
+        <button type="button" class="jg-pick reveal" role="tab" data-game="automacao" aria-controls="jogo-automacao" style="--d:.16s">
+          <span class="jg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <span class="jg-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>Automatize o processo</h3>
+          <p>Monte o fluxo e veja a tarefa manual virar automática.</p>
+          <span class="jg-tag">Automação</span>
+          <span class="jg-best" data-best="automacao"></span>
+        </button>
+        <button type="button" class="jg-pick reveal" role="tab" data-game="site" aria-controls="jogo-site" style="--d:.24s">
+          <span class="jg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M2 8h20"/></svg></span>
+          <span class="jg-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>Monte o site</h3>
+          <p>Encaixe as peças e descubra sites reais de clientes.</p>
+          <span class="jg-tag">Sites</span>
+          <span class="jg-best" data-best="site"></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="container jg-arena" id="arena">
+
+      <div class="jg-panel" id="jogo-planilha" role="tabpanel" aria-label="Caça ao erro na planilha">
+        <div class="jg-intro">
+          <div>
+            <span class="eyebrow">Jogo 1 · Excel</span>
+            <h2>Caça ao erro na planilha</h2>
+            <p>Uma planilha de vendas chegou cheia de problemas. Você consegue achar todos antes do tempo acabar?</p>
+            <ul class="jg-rules">
+              <li><span>Clique numa célula para ver a <b>fórmula</b> na barra, como no Excel.</span></li>
+              <li><span>Achou o erro? Toque em <b>🚩 Marcar erro</b> (ou dê dois cliques).</span></li>
+              <li><span>São <b>3 rodadas</b>. Marcação errada custa 5 segundos.</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-start>Começar ▶</button>
+          </div>
+          <div class="jg-intro-art" aria-hidden="true">
+            <svg viewBox="0 0 320 200"><rect x="10" y="10" width="300" height="180" rx="12" fill="var(--surface)" stroke="var(--border)"/><rect x="10" y="10" width="300" height="30" rx="12" fill="color-mix(in srgb, #10b981 16%, transparent)"/><text x="26" y="30" font-size="13" font-weight="700" fill="var(--text)" font-family="Consolas, monospace">fx  =B4+C4</text><g stroke="var(--border)"><path d="M10 72h300M10 104h300M10 136h300M10 168h300M90 40v150M160 40v150M230 40v150"/></g><g font-size="12" fill="var(--text-soft)" font-family="Inter, sans-serif"><text x="22" y="62">Caderno</text><text x="22" y="94">Mochila</text><text x="22" y="126">Estojo</text><text x="22" y="158">Total</text><text x="244" y="62">R$ 340</text><text x="244" y="126">R$ 498</text><text x="244" y="158">R$ 2.170</text></g><rect x="231" y="73" width="78" height="30" fill="color-mix(in srgb, #ef4444 20%, transparent)" stroke="#ef4444" stroke-width="2"/><text x="244" y="94" font-size="12" font-weight="700" fill="#dc2626">#NOME?</text><text x="284" y="70" font-size="22">🚩</text></svg>
+          </div>
+        </div>
+        <div class="jg-play" hidden></div>
+      </div>
+
+      <div class="jg-panel" id="jogo-graficos" role="tabpanel" aria-label="Adivinhe o gráfico" hidden>
+        <div class="jg-intro">
+          <div>
+            <span class="eyebrow">Jogo 2 · Power BI</span>
+            <h2>Adivinhe o gráfico</h2>
+            <p>Um bom dashboard começa pela escolha certa do gráfico. Veja o dado de negócio e decida como mostrar.</p>
+            <ul class="jg-rules">
+              <li><span><b>6 perguntas</b> com dados reais de empresas.</span></li>
+              <li><span>Escolha entre 4 tipos de gráfico e veja o resultado desenhado.</span></li>
+              <li><span>Acertos seguidos dão <b>bônus de sequência</b> 🔥.</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-start>Começar ▶</button>
+          </div>
+          <div class="jg-intro-art" aria-hidden="true">
+            <svg viewBox="0 0 320 200"><rect x="10" y="10" width="140" height="84" rx="12" fill="var(--surface)" stroke="var(--border)"/><polyline points="24,78 48,62 70,68 94,44 116,50 136,26" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="10" width="140" height="84" rx="12" fill="var(--surface)" stroke="var(--border)"/><circle cx="240" cy="52" r="26" fill="none" stroke="#06b6d4" stroke-width="14" stroke-dasharray="70 164"/><circle cx="240" cy="52" r="26" fill="none" stroke="#f59e0b" stroke-width="14" stroke-dasharray="50 164" stroke-dashoffset="-72"/><circle cx="240" cy="52" r="26" fill="none" stroke="#7c3aed" stroke-width="14" stroke-dasharray="40 164" stroke-dashoffset="-124"/><rect x="10" y="106" width="140" height="84" rx="12" fill="var(--surface)" stroke="var(--border)"/><g fill="#f59e0b"><rect x="24" y="120" width="110" height="12" rx="4"/><rect x="24" y="140" width="84" height="12" rx="4" opacity=".75"/><rect x="24" y="160" width="56" height="12" rx="4" opacity=".5"/></g><rect x="170" y="106" width="140" height="84" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="240" y="158" text-anchor="middle" font-size="34" font-weight="700" fill="var(--text)" font-family="Space Grotesk, sans-serif">82%</text></svg>
+          </div>
+        </div>
+        <div class="jg-play" hidden></div>
+      </div>
+
+      <div class="jg-panel" id="jogo-automacao" role="tabpanel" aria-label="Automatize o processo" hidden>
+        <div class="jg-intro">
+          <div>
+            <span class="eyebrow">Jogo 3 · Automação</span>
+            <h2>Automatize o processo</h2>
+            <p>Tarefas repetitivas roubam horas da sua equipe. Monte o fluxo certo e veja quanto tempo dá para economizar.</p>
+            <ul class="jg-rules">
+              <li><span>Coloque os blocos na <b>ordem certa</b> (toque ou arraste).</span></li>
+              <li><span>Cuidado com as <b>armadilhas manuais</b>: elas não entram numa automação.</span></li>
+              <li><span><b>3 níveis</b>: relatório, cobrança e dashboard.</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-start>Começar ▶</button>
+          </div>
+          <div class="jg-intro-art" aria-hidden="true">
+            <svg viewBox="0 0 320 200" font-family="Inter, sans-serif" font-size="12" font-weight="600"><g fill="var(--surface)" stroke="var(--border)"><rect x="20" y="20" width="200" height="34" rx="10"/><rect x="60" y="83" width="200" height="34" rx="10"/><rect x="100" y="146" width="200" height="34" rx="10"/></g><g fill="var(--text)"><text x="34" y="42">📊  Abrir planilha</text><text x="74" y="105">🔍  Filtrar a semana</text><text x="114" y="168">✉️  Enviar e-mail</text></g><path d="M120 56 v12 a8 8 0 0 0 8 8 h12 M160 119 v12 a8 8 0 0 0 8 8 h12" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/><circle cx="286" cy="38" r="20" fill="#10b981"/><text x="286" y="44" text-anchor="middle" font-size="18" fill="#fff">⚡</text></svg>
+          </div>
+        </div>
+        <div class="jg-play" hidden></div>
+      </div>
+
+      <div class="jg-panel" id="jogo-site" role="tabpanel" aria-label="Monte o site" hidden>
+        <div class="jg-intro">
+          <div>
+            <span class="eyebrow">Jogo 4 · Sites</span>
+            <h2>Monte o site</h2>
+            <p>Todo bom site tem as peças certas no lugar certo. Encaixe cabeçalho, banner, cardápio, mapa e mais, e no final conheça sites reais que eu desenvolvi.</p>
+            <ul class="jg-rules">
+              <li><span>Cada espaço tem o <b>formato</b> da peça que encaixa nele.</span></li>
+              <li><span>Toque na peça e depois no espaço, ou <b>arraste</b>.</span></li>
+              <li><span>Descarte as peças que <b>atrapalham o visitante</b>.</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-start>Começar ▶</button>
+          </div>
+          <div class="jg-intro-art" aria-hidden="true">
+            <svg viewBox="0 0 320 200"><rect x="20" y="10" width="280" height="180" rx="12" fill="var(--surface)" stroke="var(--border)"/><circle cx="36" cy="26" r="4" fill="#f87171"/><circle cx="48" cy="26" r="4" fill="#fbbf24"/><circle cx="60" cy="26" r="4" fill="#34d399"/><rect x="32" y="40" width="256" height="20" rx="6" fill="#1d1d1f"/><rect x="32" y="66" width="256" height="50" rx="6" fill="#c81e1e"/><rect x="32" y="122" width="80" height="34" rx="6" fill="var(--bg-soft)" stroke="var(--border)" stroke-dasharray="4 3"/><rect x="120" y="122" width="80" height="34" rx="6" fill="var(--bg-soft)" stroke="var(--border)" stroke-dasharray="4 3"/><rect x="208" y="122" width="80" height="34" rx="6" fill="var(--bg-soft)" stroke="var(--border)" stroke-dasharray="4 3"/><rect x="32" y="162" width="256" height="18" rx="6" fill="none" stroke="var(--border)" stroke-dasharray="4 3"/><rect x="170" y="128" width="120" height="30" rx="10" fill="var(--surface)" stroke="#7c3aed" stroke-width="2" transform="rotate(-6 230 143)"/><text x="182" y="145" font-size="12" font-weight="600" fill="var(--text)" font-family="Inter, sans-serif" transform="rotate(-6 230 143)">🍣 Cardápio</text></svg>
+          </div>
+        </div>
+        <div class="jg-play" hidden></div>
+      </div>
+
+      <div class="cta-box reveal zoom">
+        <h2>Gostou? Imagine isso na sua empresa</h2>
+        <p>Planilhas sem erro, dashboards claros, processos automáticos e um site que traz clientes.</p>
+        <a href="contato.html" class="btn">Entrar em contato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year></span> Felipe Fonseca · Analista de Dados, Automações e Dev Web.</p>
+      <a href="jogos.html" class="footer-games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><path d="M15 11h.01M18 13h.01"/></svg> Jogos</a>
+      <div class="socials">
+        <a href="https://wa.me/5511945352003?text=Ol%C3%A1%20Felipe%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.78 9.78 0 0 1-1.5-5.22c0-5.41 4.4-9.8 9.83-9.8a9.8 9.8 0 0 1 9.8 9.82c0 5.41-4.4 9.8-9.8 9.8zm8.36-18.16A11.75 11.75 0 0 0 12.04.2C5.5.2.2 5.5.2 12.04c0 2.09.55 4.13 1.59 5.93L.1 24l6.17-1.62a11.8 11.8 0 0 0 5.66 1.44h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.16-1.23-6.14-3.47-8.37z"/></svg></a>
+        <a href="mailto:felipefcfcfc@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+        <a href="https://www.linkedin.com/in/felipefonsecac" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/jogos.js"></script>
+</body>
+</html>
