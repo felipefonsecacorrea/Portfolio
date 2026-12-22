@@ -1050,3 +1050,95 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 .parallax-band .band-bg { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 56px 56px; opacity: .5; }
 .band-stats strong { color: var(--primary); font-weight: 800; }
 .band-stats span { color: var(--text-soft); }
+
+/* =========================================================
+   PALETA BÁSICA · tons neutros + uma cor de destaque (azul)
+   ========================================================= */
+:root, [data-theme="dark"] {
+  --bg: #0c0c0e; --bg-soft: #111114; --surface: #16161a; --surface-2: #1d1d22;
+  --border: #24242a; --border-strong: #31313a;
+  --text: #f4f4f5; --text-soft: #b4b4bc; --text-mute: #82828c;
+  --primary: #3b82f6; --primary-2: #60a5fa; --accent: #3b82f6;
+  --green: #f4f4f5; --green-ink: #0c0c0e;
+  --grad: linear-gradient(90deg, #f4f4f5, #f4f4f5);
+  --grad-btn: linear-gradient(90deg, #3b82f6, #3b82f6);
+  --gold: linear-gradient(90deg, #1d1d22, #1d1d22);
+  --card-bg: #131317;
+  --glass: rgba(12, 12, 14, .86);
+  --glow: 0 16px 40px -22px rgba(0, 0, 0, .8);
+  --blob-a: transparent; --blob-b: transparent;
+}
+[data-theme="light"] {
+  --bg: #fafafa; --bg-soft: #f2f2f4; --surface: #ffffff; --surface-2: #f4f4f6;
+  --border: #e6e6ea; --border-strong: #d6d6dc;
+  --text: #17171a; --text-soft: #4a4a52; --text-mute: #74747d;
+  --primary: #2563eb; --primary-2: #3b82f6; --accent: #2563eb;
+  --green: #17171a; --green-ink: #ffffff;
+  --grad: linear-gradient(90deg, #17171a, #17171a);
+  --grad-btn: linear-gradient(90deg, #2563eb, #2563eb);
+  --gold: linear-gradient(90deg, #f4f4f6, #f4f4f6);
+  --card-bg: #ffffff;
+  --glass: rgba(250, 250, 250, .88);
+  --glow: 0 16px 40px -24px rgba(0, 0, 0, .25);
+}
+.grad-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--primary); }
+::selection { color: #fff; }
+
+/* Botões: principal sólido (claro no escuro, escuro no claro); secundários neutros */
+.btn::before { display: none; }
+.btn-primary, .btn-primary:hover, .cta-box .btn, .cv-download .btn, .fab-download { box-shadow: none; }
+.btn-gold, .service .btn-primary, .btn-gold:hover { color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; }
+.btn-gold:hover, .service .btn-primary:hover { border-color: var(--primary); }
+
+/* Sem brilhos coloridos ao fundo */
+.hero-glow, .page-hero::before, .hero-visual::before { background: none; }
+.hero-grid-lines, .grid-dots, .parallax-band .band-bg { opacity: .35; }
+.why-panel, .stats-panel, .cta-box, .cv-download, .parallax-band { background: var(--card-bg); }
+.site-footer { background: none; }
+.scroll-progress { box-shadow: none; }
+.section-head h2::after { background: var(--primary); width: 40px; }
+.marquee span::after, .dot-chip::before { background: var(--primary); box-shadow: none; }
+.shape.s1, .shape.s4 { background: var(--border-strong); }
+.shape.s3, .shape.s2, .shape.s7 { border-color: var(--border-strong); }
+.shape.s5, .shape.s6 { background: var(--text-mute); }
+
+/* Ícones e cartões em uma cor só */
+.tech-tile, .tech-tile.xl, .tech-tile.py, .tech-tile.sql, .tech-tile.js, .tech-tile.html, .tech-tile.dax,
+[data-theme="light"] .tech-tile.py, [data-theme="light"] .tech-tile.js { color: var(--text-mute); }
+.tech-tile.pbi i { background: var(--text-mute); }
+.svc-card, .svc-card.gold, .svc-card.violet, .svc-card.blue, .svc-card.pink { --c1: var(--primary); --c2: var(--surface-2); }
+.svc-card-top { background: var(--surface-2); }
+.svc-art { color: var(--text-mute); }
+.svc-art svg { filter: none; }
+.svc-card:hover .svc-art { color: var(--primary); }
+.svc-card:hover { box-shadow: var(--glow); }
+.svc-pill { background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); }
+.service .svc-icon, .edu-icon, .step::before { background: var(--primary); color: #fff; }
+.fc-1 .ic, .fc-2 .ic, .fc-3 .ic { background: var(--primary); }
+.cv-nav a.active, .filter-btn.active, .chip:hover { color: #fff; }
+.faq-item.open .faq-q i { color: #fff; }
+.contact-card { --c-grad: var(--primary); }
+.contact-card:hover::before { background: var(--primary); }
+
+/* Dashboard ilustrativo em cinza + azul */
+.dash, .code-win { background: #101014; border-color: #2a2a31; }
+.dash-top { border-color: #2a2a31; color: #82828c; }
+.dash-kpis div { background: #17171c; border-color: #2a2a31; }
+.dash-kpis em { color: #60a5fa; }
+.dash-bars i { background: #3b82f6; opacity: .85; }
+.dash-line path { stroke: #e4e4e7; filter: none; }
+.code-win b { color: #60a5fa; } .code-win em { color: #e4e4e7; }
+
+/* Grafite mais claro no tema escuro (mais contraste entre fundo, cartões e bordas) */
+:root:not([data-theme="light"]) {
+  --bg: #1c1d22; --bg-soft: #212228; --surface: #2a2b32; --surface-2: #32333b;
+  --border: #3a3b44; --border-strong: #484954;
+  --text: #f7f7f8; --text-soft: #c9c9d0; --text-mute: #9a9aa4;
+  --card-bg: #26272d;
+  --glass: rgba(28, 29, 34, .88);
+  --green-ink: #1c1d22;
+  --gold: linear-gradient(90deg, #32333b, #32333b);
+}
+[data-theme] .dash, [data-theme] .code-win { background: #18191d; border-color: #3a3b44; }
+.dash-kpis div { background: #22232a; border-color: #3a3b44; }
+.dash-top { border-color: #3a3b44; }
