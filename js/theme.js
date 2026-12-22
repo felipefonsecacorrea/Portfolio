@@ -1,7 +1,6 @@
-/* Aplica o tema antes da página renderizar (evita "piscar" ao carregar) */
+/* Aplica o tema antes da página renderizar (evita "piscar" ao carregar). Padrão: escuro. */
 (function () {
   var t = null;
   try { t = localStorage.getItem("ff-theme"); } catch (e) {}
-  if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", t);
+  document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
 })();

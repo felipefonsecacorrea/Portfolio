@@ -7,17 +7,16 @@
 
   /* ---------- Tema claro / escuro ---------- */
   const THEME_KEY = "ff-theme";
-  const getStored = () => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } };
   const store = (v) => { try { localStorage.setItem(THEME_KEY, v); } catch (e) { /* ignore */ } };
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f1a" : "#f5f7fb");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#00041c" : "#f4f7fc");
     document.querySelectorAll(".theme-toggle").forEach((b) =>
       b.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"));
   }
-  applyTheme(root.getAttribute("data-theme") || "light");
+  applyTheme(root.getAttribute("data-theme") || "dark");
 
   document.querySelectorAll(".theme-toggle").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
@@ -36,11 +35,6 @@
         );
       }).catch(() => {});
     });
-  });
-
-  // Segue o sistema se o usuário nunca escolheu
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (e) => {
-    if (!getStored()) applyTheme(e.matches ? "dark" : "light");
   });
 
   /* ---------- Header / menu mobile ---------- */
@@ -236,6 +230,97 @@
       const text = btn.getAttribute("data-copy");
       try { await navigator.clipboard.writeText(text); showToast("Copiado: " + text); }
       catch (err) { showToast(text); }
+    });
+  });
+
+  /* =========================================================
+     Layout v2 · interações extras
+     ========================================================= */
+
+  /* Barra de progresso de leitura */
+  const prog = document.createElement("div");
+  prog.className = "scroll-progress"; prog.setAttribute("aria-hidden", "true");
+  document.body.appendChild(prog);
+  const updProg = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = "scaleX(" + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ")";
+  };
+  addEventListener("scroll", updProg, { passive: true }); addEventListener("resize", updProg); updProg();
+
+  /* WhatsApp flutuante */
+  const wa = document.createElement("a");
+  wa.className = "wa-float";
+  wa.href = "https://wa.me/5511945352003?text=Ol%C3%A1%20Felipe%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.";
+  wa.target = "_blank"; wa.rel = "noopener"; wa.setAttribute("aria-label", "Conversar no WhatsApp");
+  wa.innerHTML = '<span>Fale comigo no WhatsApp</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.78 9.78 0 0 1-1.5-5.22c0-5.41 4.4-9.8 9.83-9.8a9.8 9.8 0 0 1 9.8 9.82c0 5.41-4.4 9.8-9.8 9.8zm8.36-18.16A11.75 11.75 0 0 0 12.04.2C5.5.2.2 5.5.2 12.04c0 2.09.55 4.13 1.59 5.93L.1 24l6.17-1.62a11.8 11.8 0 0 0 5.66 1.44h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.16-1.230-6.140-3.470-8.370z"/></svg>';
+  document.body.appendChild(wa);
+
+  /* Brilho que segue o mouse nos cartões */
+  document.querySelectorAll(".svc-card, .proj-card, .stat, .edu-card, .contact-card, .t-card, .course, .faq-item, .step, .skill-group").forEach((el) => {
+    el.classList.add("spot");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* Carrossel (setas, teclado e arrastar com o mouse) */
+  document.querySelectorAll("[data-carousel]").forEach((car) => {
+    const track = car.querySelector(".carousel-track");
+    const btns = car.querySelectorAll(".car-btn");
+    const stepSize = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + 22 : track.clientWidth; };
+    const upd = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      btns.forEach((b) => { b.disabled = (+b.dataset.dir < 0) ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+    };
+    btns.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.dir * stepSize(), behavior: "smooth" })));
+    track.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: stepSize() }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -stepSize() }); }
+    });
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add("dragging"); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return; down = false;
+      if (moved) {
+        track.classList.remove("dragging");
+        const w = stepSize();
+        track.scrollTo({ left: Math.round(track.scrollLeft / w) * w, behavior: "smooth" });
+        track.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+      }
+    });
+  });
+
+  /* Perguntas frequentes (abre uma por vez) */
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const q = item.querySelector(".faq-q");
+    q.addEventListener("click", () => {
+      const open = !item.classList.contains("open");
+      faqItems.forEach((o) => { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded", "false"); });
+      if (open) { item.classList.add("open"); q.setAttribute("aria-expanded", "true"); }
+    });
+  });
+
+  /* "Ver todas as áreas" */
+  document.querySelectorAll("[data-more]").forEach((btn) => {
+    const target = document.querySelector(btn.dataset.more);
+    const label = btn.querySelector("span"); const txt = label.textContent;
+    btn.addEventListener("click", () => {
+      const open = target.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      label.textContent = open ? "Mostrar menos" : txt;
     });
   });
 })();

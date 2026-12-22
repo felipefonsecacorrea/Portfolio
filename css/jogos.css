@@ -73,7 +73,7 @@
 .jg-end h3 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: 8px; }
 .jg-end > p { color: var(--text-soft); margin-bottom: 18px; }
 .jg-end-score { display: inline-flex; flex-direction: column; padding: 16px 34px; border-radius: 20px; background: var(--grad); color: #fff; margin-bottom: 22px; }
-.jg-end-score strong { font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; line-height: 1; }
+.jg-end-score strong { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
 .jg-end-score span { font-size: .85rem; opacity: .92; }
 .jg-end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 
@@ -133,12 +133,12 @@
 .ch-opt.wrong { border-color: #ef4444; background: color-mix(in srgb, #ef4444 10%, var(--surface)); }
 .ch-opt.dim { opacity: .45; }
 .ch-result { margin-top: 18px; padding: 18px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface-2); animation: jgPop .4s var(--ease); }
-.ch-result h5 { font-family: "Space Grotesk", sans-serif; font-size: 1rem; margin-bottom: 4px; }
+.ch-result h5 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 4px; }
 .ch-result p { font-size: .9rem; color: var(--text-soft); margin-bottom: 10px; }
 .ch-svg { width: 100%; height: auto; max-height: 240px; display: block; margin: 0 auto; }
-.ch-svg text { font-family: "Inter", sans-serif; font-size: 9px; fill: var(--text-mute); }
+.ch-svg text { font-family: "Montserrat", sans-serif; font-size: 9px; fill: var(--text-mute); }
 .ch-svg .lbl { fill: var(--text-soft); font-weight: 600; }
-.ch-svg .big { font-family: "Space Grotesk", sans-serif; font-size: 34px; font-weight: 700; fill: var(--text); }
+.ch-svg .big { font-family: var(--font-display); font-size: 34px; font-weight: 700; fill: var(--text); }
 .ch-svg .axis { stroke: var(--border); }
 .ch-svg .track { stroke: var(--bg-soft); }
 .ch-progress { display: flex; gap: 5px; }
@@ -149,7 +149,7 @@
 .au-story { padding: 16px 18px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--border); margin-bottom: 20px; font-size: .93rem; color: var(--text-soft); }
 .au-story b { color: var(--text); }
 .au-board { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: start; }
-.au-col h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-mute); margin-bottom: 10px; font-family: "Inter", sans-serif; }
+.au-col h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-mute); margin-bottom: 10px; font-family: "Montserrat", sans-serif; }
 .au-palette { display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; align-content: flex-start; }
 .au-block {
   display: inline-flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px;
@@ -181,7 +181,7 @@
 .au-lane.auto .fill { background: linear-gradient(90deg, #10b981, #06b6d4); }
 .au-lane span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .au-save { margin-top: 16px; padding: 16px; border-radius: 16px; text-align: center; background: var(--grad); color: #fff; }
-.au-save strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.8rem; line-height: 1.1; }
+.au-save strong { display: block; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.1; }
 
 /* ---------- Jogo 4 · Monte o site ---------- */
 .sb-board { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; }
@@ -214,7 +214,7 @@
 .mk-header b { color: #fff; font-size: .8rem; margin-right: auto; }
 .mk-header span { width: 34px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .45); }
 .mk-hero { position: relative; padding: 28px 16px; min-height: 130px; background: linear-gradient(120deg, var(--c2), var(--c1)); }
-.mk-hero b { color: #fff; font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; max-width: 70%; line-height: 1.2; }
+.mk-hero b { color: #fff; font-family: var(--font-display); font-size: 1.15rem; max-width: 70%; line-height: 1.2; }
 .mk-hero span { margin-top: 8px; width: 55%; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .5); }
 .mk-hero u { margin-top: 14px; width: 96px; height: 26px; border-radius: 999px; background: #fff; }
 .mk-hero i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
