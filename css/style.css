@@ -1142,3 +1142,176 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 [data-theme] .dash, [data-theme] .code-win { background: #18191d; border-color: #3a3b44; }
 .dash-kpis div { background: #22232a; border-color: #3a3b44; }
 .dash-top { border-color: #3a3b44; }
+
+/* =========================================================
+   Carrossel de serviços com profundidade (coverflow)
+   ========================================================= */
+.coverflow .carousel-nav { margin: -24px 0 18px; }
+.cf-stage { position: relative; height: 410px; perspective: 1400px; outline: none; touch-action: pan-y; user-select: none; }
+.cf-stage:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; border-radius: 20px; }
+.cf-stage .svc-card { position: absolute; top: 10px; left: 50%; width: min(320px, 78vw); margin-left: calc(min(320px, 78vw) / -2);
+  transition: transform .7s var(--ease), filter .7s var(--ease), opacity .7s var(--ease), box-shadow .5s;
+  transform-style: preserve-3d; will-change: transform, filter; cursor: pointer; }
+.cf-stage .svc-card[data-pos="0"] { transform: translateX(0) translateZ(0) rotateY(0); filter: none; opacity: 1; z-index: 5; cursor: default;
+  box-shadow: 0 30px 60px -28px rgba(0,0,0,.7); border-color: color-mix(in srgb, var(--primary) 55%, var(--border-strong)); }
+.cf-stage .svc-card[data-pos="-1"] { transform: translateX(-78%) translateZ(-160px) rotateY(24deg); filter: blur(1.5px) brightness(.88); opacity: .92; z-index: 4; }
+.cf-stage .svc-card[data-pos="1"]  { transform: translateX(78%) translateZ(-160px) rotateY(-24deg); filter: blur(1.5px) brightness(.88); opacity: .92; z-index: 4; }
+.cf-stage .svc-card[data-pos="-2"] { transform: translateX(-140%) translateZ(-320px) rotateY(34deg); filter: blur(3px) brightness(.72); opacity: .6; z-index: 3; }
+.cf-stage .svc-card[data-pos="2"]  { transform: translateX(140%) translateZ(-320px) rotateY(-34deg); filter: blur(3px) brightness(.72); opacity: .6; z-index: 3; }
+.cf-stage .svc-card[data-pos="hide"] { transform: translateZ(-500px); opacity: 0; pointer-events: none; z-index: 1; }
+.cf-stage .svc-card:not([data-pos="0"]) a { pointer-events: none; }
+.cf-stage .svc-card:not([data-pos="0"]):hover { transform: none; }
+.cf-stage .svc-card[data-pos="-1"]:hover { transform: translateX(-76%) translateZ(-130px) rotateY(20deg); filter: blur(1.5px) brightness(.9); }
+.cf-stage .svc-card[data-pos="1"]:hover  { transform: translateX(76%) translateZ(-130px) rotateY(-20deg); filter: blur(1.5px) brightness(.9); }
+.cf-stage .svc-card[data-pos="0"]:hover { transform: translateY(-6px); }
+
+/* Esqueleto: o cartão que chega ao centro mostra um "carregando" antes do conteúdo */
+.svc-card { position: relative; }
+.svc-card .skel { position: absolute; inset: 0; z-index: 3; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--card-bg); border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.skel i { display: block; border-radius: 10px; background: var(--surface-2); position: relative; overflow: hidden; }
+.skel i::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 10%, transparent), transparent); animation: skel 1s ease-in-out infinite; }
+.skel .s-img { height: 158px; } .skel .s-t { height: 18px; width: 70%; margin-top: 8px; }
+.skel .s-l { height: 12px; } .skel .s-l.short { width: 55%; } .skel .s-b { height: 40px; border-radius: 999px; margin-top: auto; }
+@keyframes skel { to { transform: translateX(100%); } }
+.svc-card.loading .skel { opacity: 1; }
+.svc-card .svc-card-top, .svc-card .svc-card-body { transition: opacity .35s ease; }
+.svc-card.loading .svc-card-top, .svc-card.loading .svc-card-body { opacity: 0; }
+
+.cf-dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.cf-dots button { width: 8px; height: 8px; border-radius: 99px; background: var(--border-strong); transition: width .4s var(--ease), background-color .3s; }
+.cf-dots button.on { width: 26px; background: var(--primary); }
+
+@media (max-width: 640px) {
+  .cf-stage { height: 410px; }
+  .cf-stage .svc-card[data-pos="-1"] { transform: translateX(-62%) translateZ(-180px) rotateY(24deg); }
+  .cf-stage .svc-card[data-pos="1"]  { transform: translateX(62%) translateZ(-180px) rotateY(-24deg); }
+  .cf-stage .svc-card[data-pos="-2"], .cf-stage .svc-card[data-pos="2"] { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .svc-card.loading .skel { opacity: 0; } .svc-card.loading .svc-card-top, .svc-card.loading .svc-card-body { opacity: 1; } }
+
+/* Cor no card do centro do carrossel (cada serviço com a sua cor) */
+.cf-stage .svc-card { --cc: #22c55e; }
+.cf-stage .svc-card.gold { --cc: #f59e0b; }
+.cf-stage .svc-card.violet { --cc: #8b5cf6; }
+.cf-stage .svc-card.blue { --cc: #3b82f6; }
+.cf-stage .svc-card.pink { --cc: #ec4899; }
+.cf-stage .svc-card-top, .cf-stage .svc-art, .cf-stage .svc-pill svg { transition: background .6s var(--ease), color .6s var(--ease); }
+.cf-stage .svc-card[data-pos="0"] { border-color: var(--cc); box-shadow: 0 30px 60px -30px var(--cc); }
+.cf-stage .svc-card[data-pos="0"] .svc-card-top {
+  background: radial-gradient(120% 100% at 80% 100%, color-mix(in srgb, var(--cc) 55%, transparent), transparent 70%),
+              linear-gradient(160deg, color-mix(in srgb, var(--cc) 30%, var(--surface-2)), var(--surface-2)); }
+.cf-stage .svc-card[data-pos="0"] .svc-art { color: var(--cc); }
+.cf-stage .svc-card[data-pos="0"] .svc-pill svg { color: var(--cc); }
+.cf-stage .svc-card[data-pos="0"] .btn-gold { background: var(--cc); border-color: var(--cc); color: #fff; }
+.cf-stage .svc-card[data-pos="0"] .btn-gold:hover { filter: brightness(1.08); }
+.cf-dots button.on { background: var(--primary); }
+
+/* Transição do carrossel: 1,5 s */
+.cf-stage .svc-card { transition: transform 1.5s var(--ease), filter 1.5s var(--ease), opacity 1.5s var(--ease), box-shadow 1.5s, border-color 1.5s; }
+.cf-stage .svc-card-top, .cf-stage .svc-art, .cf-stage .svc-pill svg { transition: background 1.5s var(--ease), color 1.5s var(--ease); }
+
+/* =========================================================
+   Vidro de abertura (quebra com um clique)
+   ========================================================= */
+.glass-pending, .glass-lock { overflow: hidden; }
+.glass-pending::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: var(--bg); }
+.glass-intro { position: fixed; inset: 0; z-index: 9999; cursor: pointer; outline: none; }
+.glass-pane { position: absolute; inset: 0;
+  background: linear-gradient(125deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 35%, rgba(255,255,255,.10) 55%, rgba(255,255,255,.03) 100%), color-mix(in srgb, var(--bg) 35%, transparent);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.glass-pane::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.18) 48%, transparent 56%); background-size: 250% 100%;
+  animation: glare 4.5s ease-in-out infinite; }
+@keyframes glare { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+.glass-msg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px;
+  color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.45); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+[data-theme="light"] .glass-msg { color: #17171a; text-shadow: 0 2px 16px rgba(255,255,255,.7); }
+.glass-msg img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(255,255,255,.6), 0 18px 40px -10px rgba(0,0,0,.6); }
+.glass-msg strong { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 300; line-height: 1.1; }
+.glass-msg strong b { font-weight: 800; }
+.glass-msg span { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.10); animation: tapPulse 1.8s ease-in-out infinite; }
+[data-theme="light"] .glass-msg span { border-color: rgba(0,0,0,.25); background: rgba(255,255,255,.5); }
+.glass-msg span svg { width: 18px; height: 18px; }
+@keyframes tapPulse { 50% { transform: scale(1.05); } }
+.glass-intro.broken .glass-msg { opacity: 0; transform: scale(.96); }
+.glass-intro.broken { cursor: default; pointer-events: none; }
+.glass-shard { position: absolute; inset: 0; will-change: transform, opacity;
+  background: linear-gradient(var(--ga, 125deg), rgba(255,255,255,.20), rgba(255,255,255,.04) 60%), color-mix(in srgb, var(--bg) 35%, transparent);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
+.glass-cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.glass-cracks path { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.2; stroke-linecap: round; }
+[data-theme="light"] .glass-cracks path { stroke: rgba(30,30,40,.55); }
+
+/* Transição do carrossel: 0,5 s */
+.cf-stage .svc-card { transition: transform .5s var(--ease), filter .5s var(--ease), opacity .5s var(--ease), box-shadow .5s, border-color .5s; }
+.cf-stage .svc-card-top, .cf-stage .svc-art, .cf-stage .svc-pill svg { transition: background .5s var(--ease), color .5s var(--ease); }
+
+/* Vidro com arte: a arte cobre a tela e se parte em cacos */
+.glass-intro { --art: url("../images/intro-arte.jpg"); }
+@media (max-aspect-ratio: 4/5) { .glass-intro { --art: url("../images/intro-arte-celular.jpg"); } }
+.glass-pane, .glass-shard { background: linear-gradient(var(--ga, 125deg), rgba(255,255,255,.10), rgba(255,255,255,0) 45%), var(--art) center / cover no-repeat, #141519;
+  backdrop-filter: none; -webkit-backdrop-filter: none; }
+.glass-msg { place-content: end center; padding-bottom: 7vh; }
+.glass-msg img, .glass-msg strong { display: none; }
+.glass-msg span, [data-theme="light"] .glass-msg span { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(20,21,25,.55); backdrop-filter: blur(8px); text-shadow: none; }
+
+/* Botão "Venom": massa líquida preta com tentáculos e brilho colorido */
+.venom { position: relative; display: grid; place-items: center; width: 420px; max-width: 88vw; height: 150px; pointer-events: none; }
+.venom-goo { position: absolute; inset: 0; filter: url(#venom-goo) drop-shadow(0 0 14px rgba(59,130,246,.75)) drop-shadow(0 0 34px rgba(168,85,247,.55)); }
+.venom-core, .venom-blob { position: absolute; left: 50%; top: 50%; background: radial-gradient(circle at 35% 30%, #3b3f73 0%, #12121c 45%, #050508 80%); }
+.venom-core { width: 330px; max-width: 76vw; height: 70px; border-radius: 40px; transform: translate(-50%, -50%); animation: venomBreath 2.6s ease-in-out infinite; }
+.venom-blob { width: var(--s, 34px); height: var(--s, 34px); border-radius: 50%; margin: calc(var(--s, 34px) / -2) 0 0 calc(var(--s, 34px) / -2);
+  transform: translate(calc(var(--x) + var(--px, 0px)), calc(var(--y) + var(--py, 0px))); animation: venomTentacle var(--d, 3s) ease-in-out infinite; animation-delay: var(--dl, 0s);
+  transition: margin .3s; }
+@keyframes venomBreath { 0%, 100% { transform: translate(-50%, -50%) scale(1, 1); border-radius: 40px; } 35% { transform: translate(-50%, -50%) scale(1.04, .94); border-radius: 46px 34px 44px 30px; } 70% { transform: translate(-50%, -50%) scale(.97, 1.06); border-radius: 32px 46px 30px 44px; } }
+@keyframes venomTentacle {
+  0%, 100% { transform: translate(calc(var(--x) * .55 + var(--px, 0px)), calc(var(--y) * .55 + var(--py, 0px))) scale(.85); }
+  50% { transform: translate(calc(var(--x) * 1.15 + var(--px, 0px)), calc(var(--y) * 1.15 + var(--py, 0px))) scale(1.1); } }
+.venom-drip { animation-name: venomDrip; }
+@keyframes venomDrip { 0% { transform: translate(var(--x), 10px) scale(.6); } 60% { transform: translate(var(--x), 52px) scale(.9, 1.2); } 100% { transform: translate(var(--x), 70px) scale(.2); } }
+.venom-label { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 1.08rem; letter-spacing: .01em;
+  text-shadow: 0 0 12px rgba(96,165,250,.9), 0 0 2px #000; }
+.venom-label svg { width: 22px; height: 22px; color: #93c5fd; filter: drop-shadow(0 0 6px #60a5fa); animation: tapPulse 1.6s ease-in-out infinite; }
+.venom-label b { background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6, #60a5fa); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: venomHue 3s linear infinite; text-shadow: none; }
+@keyframes venomHue { to { background-position: 300% 0; } }
+.glass-intro:hover .venom-blob { --boost: 1; }
+.glass-intro:hover .venom-goo { filter: url(#venom-goo) drop-shadow(0 0 18px rgba(59,130,246,.95)) drop-shadow(0 0 46px rgba(236,72,153,.6)); }
+.glass-msg { gap: 0; }
+@media (max-width: 520px) { .venom-label { font-size: .95rem; } .venom-core { height: 62px; } }
+@media (prefers-reduced-motion: reduce) { .venom-core, .venom-blob, .venom-label b, .venom-label svg { animation: none; } }
+.glass-msg .venom-label, [data-theme="light"] .glass-msg .venom-label { border: 0; background: none; padding: 0; animation: none; backdrop-filter: none; color: #fff; text-shadow: 0 0 12px rgba(96,165,250,.9), 0 0 2px #000; }
+
+/* Venom v2: botão sólido + gosma que segue o cursor e estoura */
+.venom { width: 360px; height: 120px; }
+.venom-goo { inset: -340px; filter: url(#venom-goo) drop-shadow(0 0 14px rgba(59,130,246,.7)) drop-shadow(0 0 34px rgba(168,85,247,.5)); }
+.venom-core { left: calc(50% ); top: 50%; width: 330px; max-width: 76vw; height: 70px; animation: none; transform: translate(-50%, -50%); transition: transform .35s var(--ease); }
+.venom-core::after { content: ""; position: absolute; inset: 6px 30px auto; height: 18px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent); }
+.venom.inside .venom-core { transform: translate(-50%, -50%) scale(1.05); }
+.venom.popped .venom-core { animation: venomWobble .4s var(--ease); }
+@keyframes venomWobble { 30% { transform: translate(-50%, -50%) scale(1.08, .92); } 60% { transform: translate(-50%, -50%) scale(.96, 1.05); } }
+.venom-strand { position: absolute; inset: 340px; transition: opacity .15s; }
+.goo-bead, .goo-drop { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3b3f73 0%, #12121c 50%, #050508 85%); }
+.goo-drop { opacity: 0; }
+.glass-intro:hover .venom-goo { filter: url(#venom-goo) drop-shadow(0 0 14px rgba(59,130,246,.7)) drop-shadow(0 0 34px rgba(168,85,247,.5)); }
+.venom.inside .venom-goo { filter: url(#venom-goo) drop-shadow(0 0 20px rgba(59,130,246,1)) drop-shadow(0 0 50px rgba(236,72,153,.65)); }
+.goo-bridge { position: absolute; left: 0; top: 0; transform-origin: 0 50%; border-radius: 20px; background: linear-gradient(180deg, #2a2d55, #0b0b12 60%, #050508); }
+.venom-goo { inset: -280px; }
+.venom-strand { inset: 280px; }
+/* ===== Venom v3: cor maciça, sem vidro e sem sombra (como na referência) ===== */
+.venom { --vc: #3b82f6; }
+.venom-core { background: var(--vc); box-shadow: none; filter: none; animation: none; }
+.venom-core::after { content: none; }
+.venom-strand { position: absolute; left: 0; top: 0; width: 100%; height: 100%; inset: auto; overflow: visible; pointer-events: none; filter: none; }
+.venom-strand .goo-body, .venom-strand .goo-drop { fill: var(--vc); }
+.venom.inside .venom-core { transform: translate(-50%, -50%) scale(1.04); }
+.glass-msg .venom-label, [data-theme="light"] .glass-msg .venom-label { text-shadow: none; color: #fff; }
+.venom-label svg { color: #fff; filter: none; }
+.venom-label b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; animation: none; text-decoration: underline; text-underline-offset: 4px; }
+/* Venom v4: gosma e botão fundidos por filtro líquido (cantos sempre arredondados) */
+.venom-goo { position: absolute; inset: -280px; filter: url(#venom-goo); pointer-events: none; }
+.glass-intro:hover .venom-goo, .venom.inside .venom-goo { filter: url(#venom-goo); }
+.venom-strand { left: 280px; top: 280px; width: calc(100% - 560px); height: calc(100% - 560px); }

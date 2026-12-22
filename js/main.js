@@ -323,4 +323,264 @@
       label.textContent = open ? "Mostrar menos" : txt;
     });
   });
+
+  /* Carrossel com profundidade (serviços da home) */
+  document.querySelectorAll("[data-coverflow]").forEach((cf) => {
+    const stage = cf.querySelector(".cf-stage");
+    const cards = [...stage.querySelectorAll(".svc-card")];
+    const n = cards.length;
+    if (!n) return;
+    let cur = 0, timer = null, first = true;
+    cards.forEach((c, i) => {
+      const sk = document.createElement("div");
+      sk.className = "skel"; sk.setAttribute("aria-hidden", "true");
+      sk.innerHTML = '<i class="s-img"></i><i class="s-t"></i><i class="s-l"></i><i class="s-l short"></i><i class="s-b"></i>';
+      c.appendChild(sk);
+      c.addEventListener("click", (e) => { if (c.dataset.pos !== "0") { e.preventDefault(); go(i); restart(); } });
+    });
+    const dots = document.createElement("div");
+    dots.className = "cf-dots";
+    dots.innerHTML = cards.map((c, i) => '<button type="button" aria-label="Ir para o serviço ' + (i + 1) + '"></button>').join("");
+    stage.after(dots);
+    const dotBtns = [...dots.children];
+    dotBtns.forEach((b, i) => b.addEventListener("click", () => { go(i); restart(); }));
+    function render() {
+      cards.forEach((c, i) => {
+        let d = (i - cur + n) % n;
+        if (d > n / 2) d -= n;
+        c.dataset.pos = Math.abs(d) <= 2 ? String(d) : "hide";
+        c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+      });
+      dotBtns.forEach((b, i) => b.classList.toggle("on", i === cur));
+    }
+    function go(i) {
+      const next = (i + n) % n;
+      if (next === cur && !first) return;
+      cur = next; render();
+      if (!first && !reduceMotion) {
+        const c = cards[cur];
+        c.classList.add("loading");
+        clearTimeout(c._sk);
+        c._sk = setTimeout(() => c.classList.remove("loading"), 550);
+      }
+      first = false;
+    }
+    cf.querySelectorAll(".car-btn").forEach((b) => b.addEventListener("click", () => { go(cur + +b.dataset.dir); restart(); }));
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); restart(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); restart(); }
+    });
+    // arrastar / deslizar
+    let sx = null;
+    stage.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+    addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    // troca automática, pausa com o mouse em cima
+    const start = () => { if (!reduceMotion) timer = setInterval(() => go(cur + 1), 3000); };
+    const stop = () => clearInterval(timer);
+    function restart() { stop(); start(); }
+    cf.addEventListener("mouseenter", stop); cf.addEventListener("mouseleave", start);
+    go(0); start();
+  });
+
+  /* Vidro de abertura: clique (ou Enter/Espaço) quebra o vidro */
+  if (root.classList.contains("glass-pending")) {
+    const intro = document.createElement("div");
+    intro.className = "glass-intro";
+    intro.setAttribute("role", "button"); intro.tabIndex = 0;
+    intro.setAttribute("aria-label", "Clique para entrar no portfólio");
+    intro.innerHTML = '<div class="glass-pane"></div><div class="glass-msg"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="venom-goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter></svg><div class="venom"><div class="venom-goo"><svg class="venom-strand" aria-hidden="true"><path class="goo-body"/></svg><i class="venom-core"></i></div><span class="venom-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.3 14.6a2 2 0 0 1 3.4-2.1L9 14.5"/></svg>Clique para <b>quebrar o vidro</b></span></div></div>';
+    document.body.appendChild(intro);
+    root.classList.add("glass-lock");
+    root.classList.remove("glass-pending");
+    intro.focus({ preventScroll: true });
+    const done = () => {
+      try { sessionStorage.setItem("ff-glass", "1"); } catch (e) {}
+      root.classList.remove("glass-lock"); intro.remove();
+    };
+    const shatter = (cx, cy) => {
+      if (intro.classList.contains("broken")) return;
+      intro.classList.add("broken");
+      const pane = intro.querySelector(".glass-pane");
+      if (reduceMotion) { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400 }).onfinish = done; return; }
+      const W = innerWidth, H = innerHeight, far = Math.hypot(W, H) * 1.2;
+      const rays = 16, rings = [0, 50, 130, 250, 420, 650, far];
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const base = [];
+      for (let i = 0; i < rays; i++) base.push((i + rnd(-.3, .3)) * (Math.PI * 2 / rays));
+      // grade de vértices (compartilhada entre cacos vizinhos, para encaixarem)
+      const V = base.map((a) => rings.map((r, j) => {
+        if (j === 0) return [cx, cy];
+        const rr = j === rings.length - 1 ? r : r * rnd(.8, 1.2), aa = a + (j === rings.length - 1 ? 0 : rnd(-.08, .08));
+        return [cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr];
+      }));
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "glass-cracks");
+      let d = "";
+      const shards = [];
+      for (let i = 0; i < rays; i++) {
+        const A = V[i], B = V[(i + 1) % rays];
+        for (let j = 0; j < rings.length - 1; j++) {
+          const pts = j === 0 ? [A[0], A[1], B[1]] : [A[j], B[j], B[j + 1], A[j + 1]];
+          shards.push({ pts, j });
+        }
+        d += "M" + A.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+        for (let j = 1; j < rings.length - 1; j++) d += " M" + A[j][0].toFixed(1) + " " + A[j][1].toFixed(1) + " L" + B[j][0].toFixed(1) + " " + B[j][1].toFixed(1);
+      }
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d); svg.appendChild(path); intro.appendChild(svg);
+      const len = 6000;
+      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+      path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" });
+      setTimeout(() => {
+        const frag = document.createDocumentFragment();
+        const els = shards.map((s) => {
+          const el = document.createElement("div");
+          el.className = "glass-shard";
+          el.style.clipPath = "polygon(" + s.pts.map((p) => p[0].toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",") + ")";
+          el.style.setProperty("--ga", Math.round(rnd(90, 200)) + "deg");
+          frag.appendChild(el); return [el, s];
+        });
+        intro.insertBefore(frag, svg);
+        pane.remove();
+        svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" });
+        let left = els.length;
+        els.forEach(([el, s]) => {
+          const mx = s.pts.reduce((a, p) => a + p[0], 0) / s.pts.length, my = s.pts.reduce((a, p) => a + p[1], 0) / s.pts.length;
+          const dx = mx - cx, dy = my - cy, dist = Math.hypot(dx, dy) || 1;
+          const push = rnd(60, 220) * (1 + 120 / (dist + 60));
+          const tx = dx / dist * push, ty = dy / dist * push * .6 + rnd(H * .5, H * 1.1);
+          const rot = rnd(-70, 70), delay = Math.min(dist / 4, 260) + rnd(0, 60);
+          el.style.transformOrigin = mx + "px " + my + "px";
+          el.animate([
+            { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+            { transform: "translate(" + (tx * .35) + "px," + (ty * .12) + "px) rotate(" + rot * .3 + "deg)", opacity: 1, offset: .25 },
+            { transform: "translate(" + tx + "px," + ty + "px) rotate(" + rot + "deg) scale(.9)", opacity: 0 }
+          ], { duration: rnd(900, 1300), delay, easing: "cubic-bezier(.45,0,.75,.4)", fill: "forwards" }).onfinish = () => { if (--left === 0) done(); };
+        });
+      }, 230);
+    };
+    /* Gosma do botão: segue o cursor por perto; se o cursor entrou e saiu, estica até estourar */
+    const venom = intro.querySelector(".venom");
+    const core = intro.querySelector(".venom-core");
+    const strand = intro.querySelector(".venom-strand");
+    if (venom && core && strand && !reduceMotion) {
+      const NS = "http://www.w3.org/2000/svg", body = strand.querySelector(".goo-body"), drops = [];
+      for (let i = 0; i < 7; i++) { const el = document.createElementNS(NS, "circle"); el.setAttribute("class", "goo-drop"); strand.appendChild(el); drops.push({ el, x: 0, y: 0, vx: 0, vy: 0, life: 0, s: 0 }); }
+      // corrente de pontos com atraso e balanço: a gosma curva, chicoteia e demora a assentar
+      const M = 16, P = []; for (let i = 0; i < M; i++) P.push({ x: 0, y: 0, vx: 0, vy: 0 });
+      let lastT = performance.now(), baseX = null, baseY = null;
+      let mx = -9999, my = -9999, tx = 0, ty = 0, vx = 0, vy = 0;
+      let armed = false, cooldown = false, retract = false, wasInside = false;
+      const NEAR = 130, POP = 240;
+      intro.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
+      intro.addEventListener("pointerleave", () => { mx = my = -9999; });
+      const geo = () => {
+        const vr = venom.getBoundingClientRect(), cr = core.getBoundingClientRect();
+        const r = cr.height / 2, cx = cr.left + cr.width / 2 - vr.left, cy = cr.top + r - vr.top;
+        return { vr, r, x1: cx - cr.width / 2 + r, x2: cx + cr.width / 2 - r, cy };
+      };
+      const pop = (x, y, dx, dy) => {
+        drops.forEach((d, i) => {
+          const a = Math.atan2(dy, dx) + (Math.random() - .5) * 1.6;
+          const sp = 2 + Math.random() * 4;
+          d.x = x; d.y = y; d.vx = Math.cos(a) * sp; d.vy = Math.sin(a) * sp - 1; d.life = 1; d.s = 5 + Math.random() * 9;
+        });
+        venom.classList.add("popped"); setTimeout(() => venom.classList.remove("popped"), 400);
+      };
+      const tick = () => {
+        if (!intro.isConnected) return;
+        if (intro.classList.contains("broken")) { strand.style.opacity = 0; return; }
+        const g = geo();
+        const px = mx - g.vr.left, py = my - g.vr.top;
+        const ccx = Math.max(g.x1, Math.min(g.x2, px)), dxc = px - ccx, dyc = py - g.cy;
+        const dist = Math.hypot(dxc, dyc) || 1, nx = dxc / dist, ny = dyc / dist;
+        const inside = dist < g.r;
+        const edge = dist - g.r;
+        const rax = ccx + nx * (g.r - 12), ray = g.cy + ny * (g.r - 12);
+        if (baseX === null) { baseX = rax; baseY = ray; }
+        baseX += (rax - baseX) * .12; baseY += (ray - baseY) * .12;
+        const ax = baseX, ay = baseY;
+        if (inside) { armed = true; cooldown = false; retract = false; }
+        if (wasInside !== inside) { venom.classList.toggle("inside", inside); wasInside = inside; }
+        if (cooldown && edge > NEAR + 40) cooldown = false;
+        let gx = ax, gy = ay;
+        if (!inside && !retract) {
+          if (armed) {
+            gx = px; gy = py;
+          } else if (!cooldown && edge < NEAR) {
+            const reach = Math.min(edge * .6, 60) + 10;
+            gx = ax + nx * reach; gy = ay + ny * reach;
+          }
+        }
+        if (inside) { gx = ax; gy = ay; }
+        const now = performance.now(), steps = Math.min(4, Math.max(1, Math.round((now - lastT) / 16.7))); lastT = now;
+        for (let n = 0; n < steps; n++) {
+          // ponta: mola mole e pouco amortecida quando grudada no cursor (elástica, demora a curar)
+          const k = retract ? .08 : armed ? .05 : .12, damp = retract ? .8 : armed ? .87 : .74;
+          vx = (vx + (gx - tx) * k) * damp; vy = (vy + (gy - ty) * k) * damp;
+          tx += vx; ty += vy;
+          for (let i = 0; i < M; i++) {
+            const t = (i + 1) / (M + 1), q = P[i];
+            // cada ponto busca seu lugar na reta base→ponta, com mais atraso no meio
+            const ox = ax + (tx - ax) * t, oy = ay + (ty - ay) * t;
+            const prev = i ? P[i - 1] : { x: ax, y: ay }, next = i < M - 1 ? P[i + 1] : { x: tx, y: ty };
+            const kk = .03 + .06 * Math.abs(t - .5) * 2;
+            q.vx = (q.vx + (ox - q.x) * kk) * .88; q.vy = (q.vy + (oy - q.y) * kk) * .88;
+            q.x += q.vx; q.y += q.vy;
+          }
+          // rigidez de dobra: várias passadas de suavização, a gosma curva em arco e nunca faz quina
+          for (let pass = 0; pass < 4; pass++) for (let i = 0; i < M; i++) {
+            const q = P[i], prev = i ? P[i - 1] : { x: ax, y: ay }, next = i < M - 1 ? P[i + 1] : { x: tx, y: ty };
+            q.x += ((prev.x + next.x) / 2 - q.x) * .5; q.y += ((prev.y + next.y) / 2 - q.y) * .5;
+          }
+        }
+        if (retract && Math.hypot(tx - ax, ty - ay) < 4) retract = false;
+        const len = Math.hypot(tx - ax, ty - ay);
+        if (armed && !inside && len > POP + 40) { pop(tx, ty, nx, ny); armed = false; cooldown = true; retract = true; }
+        if (len < 3) { body.setAttribute("d", ""); P.forEach((q) => { q.x = ax; q.y = ay; q.vx = q.vy = 0; }); }
+        else {
+          let pts = [{ x: ax, y: ay }].concat(P, [{ x: tx, y: ty }]);
+          for (let c = 0; c < 2; c++) { // Chaikin: arredonda a linha central
+            const o = [pts[0]];
+            for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i], p1 = pts[i + 1]; o.push({ x: p0.x * .75 + p1.x * .25, y: p0.y * .75 + p1.y * .25 }, { x: p0.x * .25 + p1.x * .75, y: p0.y * .25 + p1.y * .75 }); }
+            o.push(pts[pts.length - 1]); pts = o;
+          }
+          const S = pts.length - 1, L = [], R = [];
+          const tip = Math.max(9, 14 - len * .01), thin = Math.max(4, 11 - len * .025);
+          for (let i = 0; i <= S; i++) {
+            const t = i / S, u = 1 - t, c = pts[i], a0 = pts[Math.max(0, i - 3)], a1 = pts[Math.min(S, i + 3)];
+            const dx = a1.x - a0.x, dy = a1.y - a0.y, dl = Math.hypot(dx, dy) || 1, nx2 = -dy / dl, ny2 = dx / dl;
+            const w = thin + 18 * Math.pow(u, 3) + (tip - thin) * Math.pow(t, 6);
+            L.push((c.x + nx2 * w).toFixed(1) + " " + (c.y + ny2 * w).toFixed(1));
+            R.unshift((c.x - nx2 * w).toFixed(1) + " " + (c.y - ny2 * w).toFixed(1));
+          }
+          const sm = (arr) => { // curva suave passando pelos pontos (meio-pontos + quadráticas)
+            const xy = arr.map((v) => v.split(" ").map(Number)); let d = "M" + arr[0];
+            for (let i = 1; i < xy.length - 1; i++) d += " Q" + arr[i] + " " + ((xy[i][0] + xy[i + 1][0]) / 2).toFixed(1) + " " + ((xy[i][1] + xy[i + 1][1]) / 2).toFixed(1);
+            return d + " L" + arr[arr.length - 1];
+          };
+          const tr = tip + 3;
+          body.setAttribute("d", sm(L) + " L" + sm(R).slice(1) + "Z M" + (tx - tr).toFixed(1) + " " + ty.toFixed(1) + " a" + tr + " " + tr + " 0 1 0 " + (2 * tr) + " 0 a" + tr + " " + tr + " 0 1 0 " + (-2 * tr) + " 0Z");
+        }
+        drops.forEach((d) => {
+          if (d.life <= 0) { d.el.style.opacity = 0; return; }
+          d.x += d.vx; d.y += d.vy; d.vy += .25; d.life -= .03;
+          d.el.style.opacity = 1;
+          d.el.setAttribute("cx", d.x.toFixed(1)); d.el.setAttribute("cy", d.y.toFixed(1)); d.el.setAttribute("r", (d.s * d.life * .9 + 4).toFixed(1));
+        });
+        requestAnimationFrame(tick);
+      };
+      const g0 = geo(); tx = (g0.x1 + g0.x2) / 2; ty = g0.cy;
+      requestAnimationFrame(tick);
+    }
+    intro.addEventListener("click", (e) => shatter(e.clientX, e.clientY));
+    intro.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); shatter(innerWidth / 2, innerHeight / 2); }
+    });
+  }
 })();
